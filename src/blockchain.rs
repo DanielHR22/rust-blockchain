@@ -13,6 +13,7 @@ pub fn create_blockchain(genesis_address: &str) -> Blockchain {
         tip_hash = String::from_utf8(data.unwrap().to_vec()).unwrap();
     }
     Blockchain{
-        tip_hash: 
+        tip_hash: Arc:new(RwLock::new(tip_hash)),
+        db,
     }
 }
